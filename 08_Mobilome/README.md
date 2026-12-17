@@ -4,6 +4,12 @@ Analysis code for the manuscript on where anti-defense genes sit, what mobile
 elements carry, and which of those relations survive once differences between
 species are taken out.
 
+## Where to start
+
+`RUNNING.md` gives the order these scripts were run in, what each stage
+writes, and the places where running them out of order leaves a figure or a
+table carrying values from an earlier run. Read it before running anything.
+
 ## Which catalogue this is
 
 The catalogue used here was built from 204 subjects, with genome quality from
