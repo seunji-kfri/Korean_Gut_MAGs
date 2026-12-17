@@ -1,0 +1,422 @@
+section,item,value,source,note
+resource,subjects,204,study design,""
+resource,strain-level genomes,9999,tableS_catalog_9999.csv,""
+resource,species,1383,tableS_catalog_9999.csv,""
+resource,species representatives,1383,tableS_catalog_9999.csv,""
+resource,analysis set: strains,1909,phase5_analysis_table_bakta.csv,"N50 >= 500 kb, species with >= 5 such strains"
+resource,analysis set: species,138,phase5_analysis_table_bakta.csv,""
+resource,"median N50, analysis set (kb)",835,phase5_analysis_table_bakta.csv,""
+resource,"median genome size, analysis set (Mb)",2.86,phase5_analysis_table_bakta.csv,""
+resource,bins from hybrid binning,16535,inputs/bin_summary_HaLD_hybrid.txt,204 subjects; 18371 before excluding 20
+resource,MAGs passing quality filter,15757,catalog_rebuild/cluster95_map_1383.csv,"CheckM2 dRep of 204 subjects (catalog_checkm2_204), via 97_rebuild_representatives_1383.R"
+resource,novel species (GTDB-Tk species unassigned),141,tableS_catalog_9999.csv,species representatives
+resource,strains with N50 >= 500 kb,2549,tableS_catalog_9999.csv,of 9999 strain-level genomes (25%)
+resource,strain quality tiers,"High-quality 5557, Medium-quality 4442",tableS_catalog_9999.csv,CheckM2; all strain-level genomes
+resource,"median N50, all strains (kb)",201,tableS_catalog_9999.csv,"all 9,999 strain-level genomes"
+resource,species in neither UHGG nor HRGM2,171,tableS_catalog_9999.csv,97 of them GTDB unassigned
+resource,denominator for Supp Fig S2c,"strain-level genomes passing the threshold; 9,999 at no threshold, 2,549 at 500 kb",figS2_threshold_phylum.csv,"read from tableS_catalog_9999.csv, so the base is the strain-level genomes, not the MAGs"
+resource,"genomes retained, Actinomycetota (%)","6.8 at no threshold, 9.7 at 500 kb",figS2_threshold_phylum.csv,"Supp Fig S2c; 675 of 9,999 strain-level genomes at no threshold and 248 of 2,549 at 500 kb; the composition shifts, so the species retained are not a random sample of the catalogue"
+resource,"genomes retained, Bacillota (%)","77.9 at no threshold, 68.5 at 500 kb",figS2_threshold_phylum.csv,"Supp Fig S2c; 7,793 of 9,999 strain-level genomes at no threshold and 1,745 of 2,549 at 500 kb; the composition shifts, so the species retained are not a random sample of the catalogue"
+resource,"genomes retained, Bacteroidota (%)","10.8 at no threshold, 16.9 at 500 kb",figS2_threshold_phylum.csv,"Supp Fig S2c; 1,084 of 9,999 strain-level genomes at no threshold and 431 of 2,549 at 500 kb; the composition shifts, so the species retained are not a random sample of the catalogue"
+resource,"genomes retained, Other phyla (%)","1.8 at no threshold, 2.0 at 500 kb",figS2_threshold_phylum.csv,"Supp Fig S2c; 184 of 9,999 strain-level genomes at no threshold and 52 of 2,549 at 500 kb; the composition shifts, so the species retained are not a random sample of the catalogue"
+resource,"genomes retained, Pseudomonadota (%)","2.6 at no threshold, 2.9 at 500 kb",figS2_threshold_phylum.csv,"Supp Fig S2c; 263 of 9,999 strain-level genomes at no threshold and 73 of 2,549 at 500 kb; the composition shifts, so the species retained are not a random sample of the catalogue"
+resource,"largest shift in phylum share, no threshold to 500 kb (points)",-9.4 (Bacillota),figS2_threshold_phylum.csv,taken from the rounded shares above so the three numbers agree in the text
+resource,"analysis set at 500 kb, 3 or more strains per species","201 species, 2,118 strains",figS2_min_strains.csv,answers why not three; the species-level rule needs ten strains either way
+resource,"analysis set at 500 kb, 5 or more strains per species","138 species, 1,909 strains",figS2_min_strains.csv,answers why not three; the species-level rule needs ten strains either way
+resource,"analysis set at 500 kb, 10 or more strains per species","61 species, 1,395 strains",figS2_min_strains.csv,answers why not three; the species-level rule needs ten strains either way
+resource,"hybrid assembly, catalogue","9,999 strain-level genomes in 1,383 species",strategy_analysis_set.csv,"the same 204 subjects assembled this way, dereplicated at 99% and 95% with the same thresholds; median N50 201 kb"
+resource,"hybrid assembly, analysis set","1,909 strains in 138 species from 203 subjects",strategy_analysis_set.csv,"N50 >= 500 kb (2,549 of 9,999 genomes, 25.5%), then species with at least five such strains; the same rule as the main analysis set"
+resource,"long assembly, catalogue","7,747 strain-level genomes in 1,091 species",strategy_analysis_set.csv,"the same 204 subjects assembled this way, dereplicated at 99% and 95% with the same thresholds; median N50 467 kb"
+resource,"long assembly, analysis set","2,844 strains in 186 species from 204 subjects",strategy_analysis_set.csv,"N50 >= 500 kb (3,747 of 7,747 genomes, 48.4%), then species with at least five such strains; the same rule as the main analysis set"
+resource,"short assembly, catalogue","8,092 strain-level genomes in 1,265 species",strategy_analysis_set.csv,"the same 204 subjects assembled this way, dereplicated at 99% and 95% with the same thresholds; median N50 47 kb"
+resource,"short assembly, analysis set",42 strains in 5 species from 39 subjects,strategy_analysis_set.csv,"N50 >= 500 kb (104 of 8,092 genomes, 1.3%), then species with at least five such strains; the same rule as the main analysis set"
+resource,"hybrid against long-read-only, the trade-off Methods must state","hybrid recovers 2,252 more genomes and 292 more species; long-read-only would have given 935 more strains and 48 more species in the analysis set",strategy_analysis_set.csv,"DO NOT write that hybrid gives the larger analysis set: it does not. The catalogue was built once as a resource shared with the other analyses rather than optimised for this one, and that is the reason to give. A reviewer can do this arithmetic from Supplementary Table S2"
+counts,"transposase per Mb, median",11.13,phase5_analysis_table_bakta.csv,Bakta; Prokka gave 6.59
+counts,"integrase per Mb, median",6.64,phase5_analysis_table_bakta.csv,Bakta; Prokka gave 2.96
+counts,"prophage per genome, mean",1.71,phase5_analysis_table_bakta.csv,geNomad default; pig gut study reports 1.43
+counts,prophage carriage (%),73,phase5_analysis_table_bakta.csv,""
+counts,ICE carriage (%),26,phase5_analysis_table_bakta.csv,CONJScan wholeness >= 0.7; literature 10-25%
+counts,"defence genes per Mb, median",8.08,phase5_analysis_table_bakta.csv,""
+counts,"anti-defence per genome, mean",1.26,phase5_analysis_table_bakta.csv,AntiDefenseFinder; RefSeq study 1.92
+counts,anti-defence carriage (%),60,phase5_analysis_table_bakta.csv,""
+counts,plasmids,not analysed,see Methods,binning does not recover plasmid contigs; 93% of the most contiguous genomes had none
+relations,internal_IS ~ defence,"+0.1520 (se 0.0532), p_adj 0.0087",phase5_separate_estimates_bakta.csv,"lmer, adjusted for genome size, completeness, log10 N50, (1|species)"
+relations,external_prophage ~ defence,"-0.0071 (se 0.0039), p_adj 0.084",phase5_separate_estimates_bakta.csv,"lmer, adjusted for genome size, completeness, log10 N50, (1|species)"
+relations,external_ICE ~ defence,"+0.0031 (se 0.0017), p_adj 0.084",phase5_separate_estimates_bakta.csv,"lmer, adjusted for genome size, completeness, log10 N50, (1|species)"
+relations,internal_IS ~ adf,"-0.4183 (se 0.3852), p_adj 0.28",phase5_separate_estimates_bakta.csv,"lmer, adjusted for genome size, completeness, log10 N50, (1|species)"
+relations,external_prophage ~ adf,"+0.1814 (se 0.0276), p_adj 1.8e-10",phase5_separate_estimates_bakta.csv,"lmer, adjusted for genome size, completeness, log10 N50, (1|species)"
+relations,external_ICE ~ adf,"+0.1720 (se 0.0117), p_adj 7.8e-46",phase5_separate_estimates_bakta.csv,"lmer, adjusted for genome size, completeness, log10 N50, (1|species)"
+relations,adf ~ defence,"+0.0003 (se 0.0032), p 0.92",fig4_defadf_bakta.csv,"same lmer; unadjusted, outside the six-test BH family"
+relations,"adf ~ defence, standardized",+0.002 SD (-0.043 to 0.047),fig4_defadf_bakta.csv,outcome and exposure scaled over the analysis set
+islands,definition,"3 or more defence systems on one contig, <= 10 kb apart",phase3_defence_islands_bakta.R,""
+islands,islands,663 in 567 genomes,phase3_defence_islands_bakta.csv,""
+islands,island carriage (%),30,phase3_island_counts_bakta.csv,""
+islands,defence systems in an island (%),10.9,phase3_defence_islands_bakta.csv,2164 of 19837 system spans; Beavogui 2024 about 11%
+islands,"island size, median","3 systems, 15.3 kb",phase3_defence_islands_bakta.csv,""
+islands,island count vs N50 (Spearman),+0.031,phase3_island_counts_bakta.csv,""
+islands,CRISPR-Cas systems inside an island (%),3.4,fig2_island_categories.csv,"66 of 1,936 systems of this type; Supp Fig S4a, where the dashed line is the 10.9% across all types"
+islands,Abi systems inside an island (%),7.9,fig2_island_categories.csv,"227 of 2,877 systems of this type; Supp Fig S4a, where the dashed line is the 10.9% across all types"
+islands,RM systems inside an island (%),12.0,fig2_island_categories.csv,"618 of 5,155 systems of this type; Supp Fig S4a, where the dashed line is the 10.9% across all types"
+islands,Other systems inside an island (%),12.7,fig2_island_categories.csv,"1,253 of 9,869 systems of this type; Supp Fig S4a, where the dashed line is the 10.9% across all types"
+islands,range of the island share across defense types (%),3.4 in CRISPR-Cas to 12.7 in Other,fig2_island_categories.csv,quoted when the text says that the overall share hides a difference between types
+islands,internal_IS ~ island density,"-0.7812 (se 0.7095), p_adj 0.48",phase3_island_estimates_bakta.csv,"same lmer as the relations; BH within the four island models, a separate family"
+islands,external_prophage ~ island density,"-0.0379 (se 0.0527), p_adj 0.48",phase3_island_estimates_bakta.csv,"same lmer as the relations; BH within the four island models, a separate family"
+islands,external_ICE ~ island density,"+0.0626 (se 0.0233), p_adj 0.029",phase3_island_estimates_bakta.csv,"same lmer as the relations; BH within the four island models, a separate family"
+islands,adf ~ island density,"+0.0307 (se 0.0430), p_adj 0.48",phase3_island_estimates_bakta.csv,"same lmer as the relations; BH within the four island models, a separate family"
+interaction,"interaction p, internal against external",1.4e-06,fig4_interaction_bakta.csv,"the interaction test behind Fig 4; the two slopes are registered below, each labelled with its class and element set"
+interaction,verdict,opposite to the selective-filtering prediction,fig4_interaction_bakta.csv,internal is positive while external is not distinguishable from zero
+interaction,internal slope with CI (IS),"+0.0284 (se 0.0067, 0.0153 to 0.0414), p 2e-05",fig4_interaction_bakta.csv,"outcome in SD within measure, per defence gene per Mb; external SE from vcov"
+interaction,external slope with CI (prophage + ICE),"-0.0058 (se 0.0053, -0.0161 to 0.0045), p 0.27",fig4_interaction_bakta.csv,"outcome in SD within measure, per defence gene per Mb; external SE from vcov"
+standardised,internal_IS ~ defence,"+0.045 SD (se 0.016, 0.014 to 0.076), p 0.0043",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,external_prophage ~ defence,"-0.045 SD (se 0.024, -0.093 to 0.003), p 0.067",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,external_ICE ~ defence,"+0.047 SD (se 0.026, -0.004 to 0.097), p 0.07",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,internal_IS ~ isl,"-0.014 SD (se 0.013, -0.039 to 0.011), p 0.27",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,external_prophage ~ isl,"-0.014 SD (se 0.020, -0.054 to 0.025), p 0.47",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,external_ICE ~ isl,"+0.057 SD (se 0.021, 0.015 to 0.099), p 0.0074",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,internal_IS ~ adf,"-0.017 SD (se 0.016, -0.048 to 0.014), p 0.28",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,external_prophage ~ adf,"+0.159 SD (se 0.024, 0.111 to 0.206), p 6.2e-11",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+standardised,external_ICE ~ adf,"+0.360 SD (se 0.024, 0.312 to 0.408), p 1.3e-46",fig4_std_effects_bakta.csv,outcome and exposure scaled over the analysis set; same lmer; p is unadjusted
+mundlak,internal_IS ~ defence,"within +0.1344 (p_adj 0.025), +0.040 SD; between +0.287 SD; meta +0.065 [-0.030, 0.159] 31/61; detected, not consistent at species level",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,external_prophage ~ defence,"within -0.0086 (p_adj 0.048), -0.055 SD; between +0.076 SD; meta -0.019 [-0.032, -0.007] 20/61; within-species relation",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,external_ICE ~ defence,"within +0.0029 (p_adj 0.13), +0.044 SD; between +0.074 SD; meta +0.000 [-0.005, 0.006] 25/49; not detected",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,internal_IS ~ adf,"within -0.4033 (p_adj 0.3), -0.016 SD; between -0.055 SD; meta -0.248 [-0.824, 0.328] 26/59; not detected",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,external_prophage ~ adf,"within +0.1566 (p_adj 1.8e-07), +0.137 SD; between +0.406 SD; meta +0.062 [-0.030, 0.154] 33/59; detected, not consistent at species level",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,external_ICE ~ adf,"within +0.1814 (p_adj 7.4e-47), +0.380 SD; between +0.140 SD; meta +0.199 [0.147, 0.251] 40/49; within-species relation",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,internal_IS ~ isl,"within -0.8119 (p_adj 0.51), -0.014 SD; between +0.063 SD; meta -0.924 [-1.943, 0.094] 20/51; not detected",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,external_prophage ~ isl,"within -0.0398 (p_adj 0.52), -0.015 SD; between +0.011 SD; meta -0.069 [-0.221, 0.083] 19/51; not detected",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,external_ICE ~ isl,"within +0.0512 (p_adj 0.12), +0.047 SD; between +0.355 SD; meta +0.010 [-0.059, 0.079] 17/42; not detected",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,adf ~ isl,"within +0.0284 (p_adj 0.52), +0.012 SD; between +0.055 SD; meta +0.045 [-0.066, 0.156] 23/49; not detected",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,adf ~ defence,"within +0.0002 (p_adj 0.96), +0.001 SD; between +0.015 SD; meta -0.001 [-0.010, 0.007] 30/59; not detected",mundlak_effects_bakta.csv,123_mundlak.R; verdict by DECISION_RULES section 11
+mundlak,"cargo check, external_prophage, All genes","within +0.1568 (se 0.0282), p 3.1e-08",mundlak_cargo_bakta.csv,"gene counts per Mb for all three sets; this is Fig 5b, not Fig 4b"
+mundlak,"cargo check, external_prophage, Inside elements","within +0.5370 (se 0.0505), p 1.2e-25",mundlak_cargo_bakta.csv,"gene counts per Mb for all three sets; this is Fig 5b, not Fig 4b"
+mundlak,"cargo check, external_prophage, Outside elements","within -0.0080 (se 0.0340), p 0.81",mundlak_cargo_bakta.csv,"gene counts per Mb for all three sets; this is Fig 5b, not Fig 4b"
+mundlak,"cargo check, external_ICE, All genes","within +0.1774 (se 0.0119), p 1.8e-47",mundlak_cargo_bakta.csv,"gene counts per Mb for all three sets; this is Fig 5b, not Fig 4b"
+mundlak,"cargo check, external_ICE, Inside elements","within +0.3954 (se 0.0212), p 3e-71",mundlak_cargo_bakta.csv,"gene counts per Mb for all three sets; this is Fig 5b, not Fig 4b"
+mundlak,"cargo check, external_ICE, Outside elements","within +0.0860 (se 0.0150), p 1.1e-08",mundlak_cargo_bakta.csv,"gene counts per Mb for all three sets; this is Fig 5b, not Fig 4b"
+mundlak,"sensitivity, external_prophage ~ defence, N50 >= 500 kb (primary)","within -0.0086 (se 0.0040), p 0.032; 1909 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,"sensitivity, external_ICE ~ adf, N50 >= 500 kb (primary)","within +0.1814 (se 0.0121), p 1.2e-47; 1909 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,"sensitivity, external_prophage ~ defence, N50 >= 750 kb","within -0.0103 (se 0.0051), p 0.042; 1123 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,"sensitivity, external_ICE ~ adf, N50 >= 750 kb","within +0.1762 (se 0.0169), p 4.1e-24; 1123 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,"sensitivity, external_prophage ~ defence, N50 >= 1 Mb","within -0.0038 (se 0.0066), p 0.56; 744 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,"sensitivity, external_ICE ~ adf, N50 >= 1 Mb","within +0.1906 (se 0.0219), p 3.5e-17; 744 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,"sensitivity, external_prophage ~ defence, Actinomycetota excluded","within -0.0075 (se 0.0043), p 0.08; 1706 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,"sensitivity, external_ICE ~ adf, Actinomycetota excluded","within +0.1835 (se 0.0129), p 2.1e-43; 1706 strains",mundlak_sensitivity_bakta.csv,sections 7 and 8-4
+mundlak,sign changes across sensitivity sets,1 (internal_IS ~ adf at N50 >= 1 Mb),mundlak_sensitivity_bakta.csv,8-4; the flipped cell was not detected in the primary set
+mundlak,interaction within component across sensitivity sets,N50 >= 500 kb (primary) p 0.23; N50 >= 750 kb p 0.24; N50 >= 1 Mb p 0.95; Actinomycetota excluded p 0.37,mundlak_interaction_sensitivity_bakta.csv,not distinguished in every set
+conjugation,span composition by CONJScan model family,T4SS 530 (62%); MOB 229 (27%); dCONJ 91 (11%),check_span_models.csv,"T4SS self-transmissible, MOB relaxase only (mobilizable), dCONJ decayed"
+conjugation,spans used,850,check_span_models.csv,""
+conjugation,"genomes carrying a conjugation system, by unit","489 counted as systems, 453 counted as spans",conjscan_bakta_systems.tsv + check_span_models.csv,the system count is the one the external_ICE column and every model in the paper use; the span count is smaller because a system scattered across contigs yields no usable span
+conjugation,"genomes carrying a type IV secretion system, by unit","336 counted as systems, 326 counted as spans",conjscan_bakta_systems.tsv + check_span_models.csv,"quote the system count beside the T4SS sensitivity estimate, which is fitted on systems; the span count belongs with the 850 spans"
+conjugation,"T4SS sensitivity, paper column external_ICE",within +0.380 (0.330 to 0.430); between +0.140; t 14.9,check_t4ss_sensitivity.csv,"Mundlak, same covariates as section 4c; outcome is the element measure"
+conjugation,"T4SS sensitivity, systems per Mb, all",within +0.380 (0.330 to 0.430); between +0.140; t 14.9,check_t4ss_sensitivity.csv,"Mundlak, same covariates as section 4c; outcome is the element measure"
+conjugation,"T4SS sensitivity, systems per Mb, T4SS only",within +0.435 (0.384 to 0.487); between +0.237; t 16.6,check_t4ss_sensitivity.csv,"Mundlak, same covariates as section 4c; outcome is the element measure"
+conjugation,"T4SS sensitivity, spans per Mb, all (850)",within +0.320 (0.265 to 0.375); between +0.118; t 11.3,check_t4ss_sensitivity.csv,"Mundlak, same covariates as section 4c; outcome is the element measure"
+conjugation,"T4SS sensitivity, spans per Mb, T4SS only (530)",within +0.368 (0.312 to 0.424); between +0.188; t 12.8,check_t4ss_sensitivity.csv,"Mundlak, same covariates as section 4c; outcome is the element measure"
+conjugation,main result restricted to self-transmissible systems,"+0.435 [0.384, 0.487] against +0.380 [0.330, 0.430] for all systems",check_t4ss_sensitivity.csv,the interval excludes zero; the result does not rest on MOB
+localisation,ICE span cap applied (kb),100,bakta_location_analysis.R,6.6% of spans exceeded this; median after cap 14.5 kb
+localisation,ICE spans used,850,bakta_ice_intervals.csv,""
+localisation,prophage spans (analysis set),3265,check_prophage_spans.csv,no length rule applied
+localisation,prophage spans over 100 kb,94,check_prophage_spans.csv,2.88% of spans; the conjugation figure is 6.6%
+localisation,prophage span median (kb),36.8,check_prophage_spans.csv,"95th percentile 83.3 kb, maximum 364.9 kb"
+localisation,prophage coding density (CDS per 10 kb),13,check_prophage_spans.csv,spans over 100 kb 12.1; Spearman with length -0.015
+localisation,anti-defence inside an element (%),45.0,bakta_adf_location.csv,623 of 1384 judgeable
+localisation,defence inside an element (%),10.0,bakta_defence_location.csv,1773 of 17761 judgeable
+localisation,"anti-defence genes, three-way split","inside 26%, outside same contig 31%, not placeable 43% (of 2441)",bakta_adf_location.csv,"Fig 3a; denominator is every gene, not only the placeable"
+localisation,"defence genes, three-way split","inside 4%, outside same contig 35%, not placeable 61% (of 45710)",bakta_defence_location.csv,"Fig 3a; denominator is every gene, not only the placeable"
+localisation,Anti_CRISPR inside an element (%),13.8,bakta_adf_location.csv,91 of 658 judgeable
+localisation,Anti_RM inside an element (%),67.9,bakta_adf_location.csv,382 of 563 judgeable
+localisation,Anti_Thoeris inside an element (%),100,bakta_adf_location.csv,105 of 105 judgeable
+localisation,NARP inside an element (%),100,bakta_adf_location.csv,24 of 24 judgeable
+localisation,conjugation spans built before the length rule,910,figS_element_span_counts.csv,"one span per system and contig, from the first to the last system gene; the rule discards spans over 1e+05 bp whole rather than truncating them"
+localisation,conjugation spans discarded by the length rule,60 of 910,figS_element_span_counts.csv,"median 328.6 kb, longest 1.62 Mb; quote this beside the retained count, never the retained count alone"
+localisation,conjugation spans retained,850,figS_element_span_counts.csv,median 14.5 kb
+resource,IS genes per Mb vs contig N50 (Spearman),-0.003,phase5_analysis_table_bakta.csv,1909 genomes; a gene-name count would report contiguity rather than load if the annotation missed genes unevenly
+localisation,"anti-defense, species readable at the per-species rule",51,bakta_location_by_species.csv,species with at least 10 placeable genes of this set; the rule is fixed in bakta_location_analysis.R
+localisation,"anti-defense, median of the per-species inside percentage (%)",41.7,bakta_location_by_species.csv,"across the 51 readable species; compare with the pooled value, which weights species by gene count"
+localisation,"anti-defense, species above their own expected percentage",47 of 51,bakta_location_by_species.csv,"each species compared against the percentage expected from its own element coverage, not against a common value"
+localisation,"defense, species readable at the per-species rule",127,bakta_location_by_species.csv,species with at least 10 placeable genes of this set; the rule is fixed in bakta_location_analysis.R
+localisation,"defense, median of the per-species inside percentage (%)",7.7,bakta_location_by_species.csv,"across the 127 readable species; compare with the pooled value, which weights species by gene count"
+localisation,"defense, species above their own expected percentage",77 of 127,bakta_location_by_species.csv,"each species compared against the percentage expected from its own element coverage, not against a common value"
+fig6,species eligible for the per-species slopes,61,tableS_species_slopes.csv,species of the analysis set with at least ten strains
+fig6,species entering the anti-defense against conjugation panel,49 of 61,tableS_species_slopes.csv,two separate reasons remove the rest; they are registered below and must not be merged
+fig6,species removed from that panel by the phylum rule,"4 of 61, holding 140 strains",tableS_species_slopes.csv,"Actinomycetota, excluded before fitting because no type IV secretion system is detected anywhere in that phylum; 1 of these 4 species do carry a relaxase hit, so this is a rule and not an observation of zero"
+fig6,species left out because the outcome is constant at zero,"8 of 61, holding 125 strains",phase5_analysis_table_bakta.csv,"no conjugation system is detected in any of their strains, so the slope is undefined; 8 of the 8 still vary in anti-defense, so the exposure side is not the limitation"
+fig6,phyla of the species left out of the conjugation panel,Bacillota 8 species 125 strains; Actinomycetota 4 species 140 strains,tableS_species_slopes.csv,"the Actinomycetota entries are removed by rule, the others for a constant zero outcome; the two are not the same statement"
+meta,internal_IS ~ defence,"+0.065 (-0.030 to 0.159), p 0.18, 31/61 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,external_prophage ~ defence,"-0.019 (-0.032 to -0.007), p 0.0022, 20/61 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,external_ICE ~ defence,"+0.000 (-0.005 to 0.006), p 0.92, 25/49 positive",mundlak_effects_bakta.csv,"DerSimonian-Laird random effects; Actinomycetota excluded before fitting, so the species count is lower than in the cells that do not interpret conjugation load"
+meta,internal_IS ~ adf,"-0.248 (-0.824 to 0.328), p 0.4, 26/59 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,external_prophage ~ adf,"+0.062 (-0.030 to 0.154), p 0.19, 33/59 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,external_ICE ~ adf,"+0.199 (0.147 to 0.251), p 5.6e-14, 40/49 positive",mundlak_effects_bakta.csv,"DerSimonian-Laird random effects; Actinomycetota excluded before fitting, so the species count is lower than in the cells that do not interpret conjugation load"
+meta,internal_IS ~ isl,"-0.924 (-1.943 to 0.094), p 0.075, 20/51 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,external_prophage ~ isl,"-0.069 (-0.221 to 0.083), p 0.37, 19/51 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,external_ICE ~ isl,"+0.010 (-0.059 to 0.079), p 0.77, 17/42 positive",mundlak_effects_bakta.csv,"DerSimonian-Laird random effects; Actinomycetota excluded before fitting, so the species count is lower than in the cells that do not interpret conjugation load"
+meta,adf ~ isl,"+0.045 (-0.066 to 0.156), p 0.42, 23/49 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,adf ~ defence,"-0.001 (-0.010 to 0.007), p 0.75, 30/59 positive",mundlak_effects_bakta.csv,DerSimonian-Laird random effects
+meta,defence-IS: species individually significant,"3 positive, 1 negative, 57 null",heterogeneity_check.R log,"the split in direction is weak signal per species, not opposing biology; for the manuscript cite the fig5 row, which is file-sourced"
+meta,defence-IS heterogeneity: predictors,"none (genome size, defence load, strain count, phylum all null)",heterogeneity_check.R log,from the heterogeneity analysis held back from the submission; not cited anywhere
+fig2,orders shown (>= 20 strains),13,fig2_summary.csv,"analysis set, Bakta"
+fig2,"IS families, named",65,fig2_summary.csv,"analysis set, Bakta"
+fig2,IS top 18 share of named genes (%),86.7,fig2_summary.csv,"analysis set, Bakta"
+fig2,IS unassigned share of genes (%),33.7,fig2_summary.csv,"analysis set, Bakta"
+fig2,defense systems in islands (%),10.9,fig2_summary.csv,"analysis set, Bakta"
+fig2,Anti-RM carriage (%),28.5,fig2_summary.csv,"analysis set, Bakta"
+fig2,Anti-CRISPR carriage (%),44.6,fig2_summary.csv,"analysis set, Bakta"
+fig2,variance between species (%): tn_mb,80.7,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): ig_mb,63.4,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): n_provirus,47.2,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): ice_sys,29.1,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): defence,49.8,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): sysmb_RM,47.3,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): sysmb_CRISPR-Cas,41.3,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): sysmb_Abi,63.7,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): sysmb_Other,43.3,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): adf_sys,44.1,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): adfn_Anti_RM,43.1,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): adfn_Anti_CRISPR,48.9,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,variance between species (%): n_islands,15.8,fig2_summary.csv,"lmer(y ~ 1 + (1 | species)), share of variance between species"
+fig2,"between-species share, transposases per mb, Lachnospirales (%)",69,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 41 species, 721 strains"
+fig2,"between-species share, transposases per mb, Bacteroidales (%)",59,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 27 species, 316 strains"
+fig2,"between-species share, transposases per mb, Oscillospirales (%)",62,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 25 species, 345 strains"
+fig2,"between-species share, transposases per mb, Coriobacteriales (%)",54,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 9 species, 68 strains"
+fig2,"between-species share, transposases per mb, four largest orders (%)",Lachnospirales 69; Bacteroidales 59; Oscillospirales 62; Coriobacteriales 54,variance_by_order.csv,each value carries its order; a bare list of four numbers hides a wrong pairing
+fig2,"between-species share, defense islands per genome, Lachnospirales (%)",11,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 41 species, 721 strains"
+fig2,"between-species share, defense islands per genome, Bacteroidales (%)",4,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 27 species, 316 strains"
+fig2,"between-species share, defense islands per genome, Oscillospirales (%)",14,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 25 species, 345 strains"
+fig2,"between-species share, defense islands per genome, Coriobacteriales (%)",14,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 9 species, 68 strains"
+fig2,"between-species share, defense islands per genome, four largest orders (%)",Lachnospirales 11; Bacteroidales 4; Oscillospirales 14; Coriobacteriales 14,variance_by_order.csv,each value carries its order; a bare list of four numbers hides a wrong pairing
+fig2,"between-species share, anti-defense systems per genome, Lachnospirales (%)",26,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 41 species, 721 strains"
+fig2,"between-species share, anti-defense systems per genome, Bacteroidales (%)",12,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 27 species, 316 strains"
+fig2,"between-species share, anti-defense systems per genome, Oscillospirales (%)",60,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 25 species, 345 strains"
+fig2,"between-species share, anti-defense systems per genome, Coriobacteriales (%)",0,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 9 species, 68 strains"
+fig2,"between-species share, anti-defense systems per genome, four largest orders (%)",Lachnospirales 26; Bacteroidales 12; Oscillospirales 60; Coriobacteriales 0,variance_by_order.csv,each value carries its order; a bare list of four numbers hides a wrong pairing
+fig2,"between-species share, anti-crispr genes per genome, Lachnospirales (%)",28,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 41 species, 721 strains"
+fig2,"between-species share, anti-crispr genes per genome, Bacteroidales (%)",1,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 27 species, 316 strains"
+fig2,"between-species share, anti-crispr genes per genome, Oscillospirales (%)",64,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 25 species, 345 strains"
+fig2,"between-species share, anti-crispr genes per genome, Coriobacteriales (%)",2,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 9 species, 68 strains"
+fig2,"between-species share, anti-crispr genes per genome, four largest orders (%)",Lachnospirales 28; Bacteroidales 1; Oscillospirales 64; Coriobacteriales 2,variance_by_order.csv,each value carries its order; a bare list of four numbers hides a wrong pairing
+fig2,"between-species share, conjugation systems per genome, Lachnospirales (%)",11,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 41 species, 721 strains"
+fig2,"between-species share, conjugation systems per genome, Bacteroidales (%)",9,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 27 species, 316 strains"
+fig2,"between-species share, conjugation systems per genome, Oscillospirales (%)",32,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 25 species, 345 strains"
+fig2,"between-species share, conjugation systems per genome, Coriobacteriales (%)",4,variance_by_order.csv,"lmer(y ~ 1 + (1 | species)) fitted inside the order; 9 species, 68 strains DO NOT CITE as evidence that conjugation load varies within species: this order is Actinomycetota, where no type IV secretion system was detected at all, so the variable is near constant and the split describes the detection limit. R2 cites three orders, not four"
+fig2,"between-species share, conjugation systems per genome, four largest orders (%)",Lachnospirales 11; Bacteroidales 9; Oscillospirales 32; Coriobacteriales 4,variance_by_order.csv,"each value carries its order; R2 cites the first three only, because Coriobacteriales is Actinomycetota and no type IV secretion system was detected in that phylum"
+fig2,"Abi carriage, range across orders (%)",20 in Burkholderiales to 100 in RF39,fig2_order_summary.csv,"named orders only, Other and All excluded; 80 points, ratio 5.0; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"anti-defense carriage, range across orders (%)",0 in RF39 to 77 in Burkholderiales,fig2_order_summary.csv,"named orders only, Other and All excluded; 77 points, ratio undefined, the low end is zero; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"Anti-RM carriage, range across orders (%)",0 in Actinomycetales to 73 in Burkholderiales,fig2_order_summary.csv,"named orders only, Other and All excluded; 73 points, ratio undefined, the low end is zero; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"conjugation system carriage, range across orders (%)",0 in Actinomycetales to 67 in RF39,fig2_order_summary.csv,"named orders only, Other and All excluded; 67 points, ratio undefined, the low end is zero; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"prophage carriage, range across orders (%)",27 in RF39 to 91 in Acidaminococcales,fig2_order_summary.csv,"named orders only, Other and All excluded; 64 points, ratio 3.4; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"CRISPR-Cas carriage, range across orders (%)",32 in Coriobacteriales to 95 in Selenomonadales,fig2_order_summary.csv,"named orders only, Other and All excluded; 63 points, ratio 2.9; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"Anti-CRISPR carriage, range across orders (%)",0 in RF39 to 58 in Oscillospirales,fig2_order_summary.csv,"named orders only, Other and All excluded; 58 points, ratio undefined, the low end is zero; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"RM carriage, range across orders (%)",70 in Burkholderiales to 100 in Veillonellales,fig2_order_summary.csv,"named orders only, Other and All excluded; 30 points, ratio 1.4; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"other defense carriage, range across orders (%)",90 in RF39 to 100 in Burkholderiales,fig2_order_summary.csv,"named orders only, Other and All excluded; 10 points, ratio 1.1; an endpoint in Actinomycetales or Coriobacteriales carries the detection caveat of Fig 2a"
+fig2,"widest carriage spread across orders, by points",Abi carriage (80 points),fig2_order_summary.csv,"the superlative depends on the scale; by ratio the order differs, so a sentence claiming the widest spread must name the scale"
+fig2,"widest carriage spread across orders, by ratio",Abi carriage (5.0-fold),fig2_order_summary.csv,measures whose low end is zero are left out of the ratio ranking and are listed with an undefined ratio
+fig2,"IS families, named",65,bakta_is_families_full.csv,families taken from the Bakta product names; the unassigned bin is not one of them
+fig2,IS genes with no family assignment (%),33.7,bakta_is_families_full.csv,"26,646 genes; the figure keeps this bin in grey at the bottom, and it is not a family"
+fig2,IS family with the highest carriage,"IS3, 62.2% of strains, mean 4.9 copies in a carrying strain",bakta_is_families_full.csv,"5,811 genes in 1188 strains; named families only, the unassigned bin reaches 96.2% and is excluded"
+fig2,IS family with the most copies per carrying strain,"ISLRE2, mean 8.2 copies, carried by 4.2% of strains",bakta_is_families_full.csv,"654 genes in 80 strains, so the mean does not rest on a handful of strains; the unassigned bin reaches 14.5 copies and is excluded"
+fig2,the most widespread IS family is not the most amplified one,IS3 against ISLRE2,bakta_is_families_full.csv,this is why Supp Fig S3 draws carriage and copies per carrier as separate panels; a sentence citing S3a-c should say it rather than only that families differ
+fig2,IS families present in a single strain,9 of 65,bakta_is_families_full.csv,"one strain of the analysis set, which is 0.0524% and is the lower end of the carriage range: IS100, IS2, IS600, IS602, IS861, IS903, IS911A, TN21, TN501"
+fig2,"IS family carriage, range across named families (%)",0.0524 in a single strain to 62.2 in IS3,bakta_is_families_full.csv,"named families only; write the low end as a single strain rather than as a percentage, which reads as a rounding artefact"
+fig2,"IS family copies per carrying strain, range across named families",mean 1.0 to mean 8.2 in ISLRE2,bakta_is_families_full.csv,"a per-family mean, not a median over strains"
+fig2,IS families in fewer than 1% of strains,25 of 65,bakta_is_families_full.csv,""
+fig2,IS families in more than half of strains,3 of 65,bakta_is_families_full.csv,"IS110, IS200, IS3"
+fig5,adf_ICE,"pooled +0.416 [0.308, 0.525], raw +0.199; 40/49 positive; P<0.05 19 positive, 0 negative; BH q<0.05 16/49; I2 71%",fig5_meta_bakta.csv + fig5_species_bakta.csv,125_fig5_inputs.R; BH within relation; scale: SD(x)/SD(y) over the analysis set
+fig5,def_prophage,"pooled -0.122 [-0.200, -0.044], raw -0.019; 20/61 positive; P<0.05 3 positive, 6 negative; BH q<0.05 none/61; I2 48%",fig5_meta_bakta.csv + fig5_species_bakta.csv,125_fig5_inputs.R; BH within relation; scale: SD(x)/SD(y) over the analysis set
+fig5,def_IS,"pooled +0.019 [-0.009, 0.047], raw +0.065; 31/61 positive; P<0.05 3 positive, 1 negative; BH q<0.05 none/61; I2 40%",fig5_meta_bakta.csv + fig5_species_bakta.csv,125_fig5_inputs.R; BH within relation; scale: SD(x)/SD(y) over the analysis set
+fig5,taut_all,"pooled +0.388 [0.302, 0.474], raw +0.388; 40/49 positive; P<0.05 19 positive, 0 negative; BH q<0.05 16/49; I2 55%",fig5_meta_bakta.csv + fig5_species_bakta.csv,125_fig5_inputs.R; BH within relation; scale: each species standardized by its own SD
+fig5,taut_free,"pooled +0.143 [0.062, 0.224], raw +0.143; 30/49 positive; P<0.05 4 positive, 0 negative; BH q<0.05 none/49; I2 40%",fig5_meta_bakta.csv + fig5_species_bakta.csv,125_fig5_inputs.R; BH within relation; scale: each species standardized by its own SD
+fig5,individually significant after BH correction,adf->conjugation 16/49; defence->prophage 0/61; defence->IS 0/61,fig5_species_bakta.csv,BH within relation. Only the first relation survives correction in any species
+fig5,"adf_ICE, leave-one-out of the pooled estimate","+0.416 over 49 species, ranging +0.389 to +0.428 when one species is dropped; the interval includes zero in 0 of 49",fig5_species_bakta.csv,"DerSimonian-Laird, the same estimator as the pooled value; the species that moves it most is Holdemanella biformis"
+fig5,"def_prophage, leave-one-out of the pooled estimate","-0.122 over 61 species, ranging -0.136 to -0.113 when one species is dropped; the interval includes zero in 0 of 61",fig5_species_bakta.csv,"DerSimonian-Laird, the same estimator as the pooled value; the species that moves it most is Roseburia intestinalis"
+fig5,"def_IS, leave-one-out of the pooled estimate","+0.019 over 61 species, ranging +0.015 to +0.023 when one species is dropped; the interval includes zero in 61 of 61",fig5_species_bakta.csv,"DerSimonian-Laird, the same estimator as the pooled value; the species that moves it most is Blautia_A wexlerae"
+meta,"adf_ICE, slope against log2(strain count)","-0.073 (-0.197 to 0.051), p 0.25, over 49 species; R2 15%",meta_regression.csv,"moment-based random-effects meta-regression, the same estimator as the pooled values (Thompson and Sharp 1999); the interval includes zero, so no trend is detected. This does NOT establish that the spread is a sampling artefact: the standard error and the strain count are mechanically tied, so the two cannot be separated. Write 'no trend is detected', not 'explained by sample size'; restricted maximum likelihood gives -0.071 (-0.201 to 0.058), p 0.28"
+meta,"def_prophage, slope against log2(strain count)","+0.036 (-0.057 to 0.128), p 0.45, over 61 species; R2 0%",meta_regression.csv,"moment-based random-effects meta-regression, the same estimator as the pooled values (Thompson and Sharp 1999); the interval includes zero, so no trend is detected. This does NOT establish that the spread is a sampling artefact: the standard error and the strain count are mechanically tied, so the two cannot be separated. Write 'no trend is detected', not 'explained by sample size'; restricted maximum likelihood gives +0.035 (-0.058 to 0.129), p 0.46"
+meta,"def_IS, slope against log2(strain count)","-0.009 (-0.043 to 0.026), p 0.62, over 61 species; R2 0%",meta_regression.csv,"moment-based random-effects meta-regression, the same estimator as the pooled values (Thompson and Sharp 1999); the interval includes zero, so no trend is detected. This does NOT establish that the spread is a sampling artefact: the standard error and the strain count are mechanically tied, so the two cannot be separated. Write 'no trend is detected', not 'explained by sample size'; restricted maximum likelihood gives -0.009 (-0.039 to 0.022), p 0.57"
+meta,"adf_ICE, slope against log2(strain count), sensitivity",strains >= 15 -0.099 (p 0.19); largest slope dropped -0.062 (p 0.33); smallest slope dropped -0.073 (p 0.25),meta_regression.csv,"the subsets drop the smallest species, the largest slope and the smallest slope in turn"
+meta,"def_prophage, slope against log2(strain count), sensitivity",strains >= 15 +0.088 (p 0.13); largest slope dropped +0.032 (p 0.48); smallest slope dropped +0.028 (p 0.54),meta_regression.csv,"the subsets drop the smallest species, the largest slope and the smallest slope in turn"
+meta,"def_IS, slope against log2(strain count), sensitivity",strains >= 15 +0.009 (p 0.66); largest slope dropped -0.007 (p 0.68); smallest slope dropped -0.009 (p 0.59),meta_regression.csv,"the subsets drop the smallest species, the largest slope and the smallest slope in turn"
+meta,"adf_ICE, strain count with the standard error in the model","-0.080 (-0.224 to 0.064), p 0.28",meta_regression.csv,"a weak test by construction: the standard error carries the strain count, so this model cannot separate them. Quote it as a limitation, never as evidence either way"
+meta,"def_prophage, strain count with the standard error in the model","+0.006 (-0.103 to 0.114), p 0.92",meta_regression.csv,"a weak test by construction: the standard error carries the strain count, so this model cannot separate them. Quote it as a limitation, never as evidence either way"
+meta,"def_IS, strain count with the standard error in the model","-0.006 (-0.042 to 0.030), p 0.75",meta_regression.csv,"a weak test by construction: the standard error carries the strain count, so this model cannot separate them. Quote it as a limitation, never as evidence either way"
+tautology,"anti-defence ~ ICE, all anti-defence","+0.388 (0.302 to 0.474), p 7.7e-19, 40/49 positive, 19 individually sig",tautology_summary.csv,""
+tautology,"anti-defence ~ ICE, ICE-external only","+0.143 (0.062 to 0.224), p 0.00057, 30/49 positive, 4 individually sig",tautology_summary.csv,""
+tautology,pooled coefficient change,-53%,tautology_check.R log,+0.169 to +0.080; ICE carries about half the signal
+tautology,sequence removed per ICE-carrying genome,median 22.5 kb (0.7% of genome),tautology_check.R log,""
+localisation,"outside-element association, random-intercept model: prophage","+0.0246 (se 0.0326), p 0.45",bakta_location_analysis.R section 6,"not the value R5 reports. R5 uses the Mundlak within-species slope from the cargo check, which is -0.0107"
+localisation,"outside-element association, random-intercept model: conjugation system","+0.0787 (se 0.0143), p 3.9e-08",bakta_location_analysis.R section 6,not the value R5 reports. The Mundlak within-species slope is +0.0854
+cognate,"Anti_CRISPR with its target, mundlak","OR 0.73 (0.54 to 0.99), p_adj 0.13; 75 species, 1221 strains, 630 carrying the anti-defense system, 441 carrying both",phase4_adf_pairing_within_bakta.csv,"primary; glmer with inhibitor split into within and species mean, covariates"
+cognate,"Anti_CRISPR, strains printed on Fig 5d",441 / 630,phase4_adf_pairing_within_bakta.csv,carrying both over carrying the anti-defense system; the pair printed beside the point
+cognate,"Anti_CRISPR with its target, re_adjusted","OR 0.76 (0.57 to 1.02), p_adj 0.19; 75 species, 1221 strains, 630 carrying the anti-defense system, 441 carrying both",phase4_adf_pairing_within_bakta.csv,"original model (random intercept), covariates"
+cognate,"Anti_CRISPR with its target, re_unadjusted","OR 0.82 (0.62 to 1.09), p_adj 0.43; 75 species, 1221 strains, 630 carrying the anti-defense system, 441 carrying both",phase4_adf_pairing_within_bakta.csv,"original model, no covariates"
+cognate,"Anti_RM with its target, mundlak","OR 1.21 (0.72 to 2.00), p_adj 0.71; 41 species, 810 strains, 281 carrying the anti-defense system, 246 carrying both",phase4_adf_pairing_within_bakta.csv,"primary; glmer with inhibitor split into within and species mean, covariates"
+cognate,"Anti_RM, strains printed on Fig 5d",246 / 281,phase4_adf_pairing_within_bakta.csv,carrying both over carrying the anti-defense system; the pair printed beside the point
+cognate,"Anti_RM with its target, re_adjusted","OR 0.99 (0.60 to 1.62), p_adj 0.96; 41 species, 810 strains, 281 carrying the anti-defense system, 246 carrying both",phase4_adf_pairing_within_bakta.csv,"original model (random intercept), covariates"
+cognate,"Anti_RM with its target, re_unadjusted","OR 1.29 (0.81 to 2.06), p_adj 0.43; 41 species, 810 strains, 281 carrying the anti-defense system, 246 carrying both",phase4_adf_pairing_within_bakta.csv,"original model, no covariates"
+cognate,"Anti_Thoeris with its target, mundlak","OR 1.02 (0.46 to 2.28), p_adj 0.96; 23 species, 559 strains, 72 carrying the anti-defense system, 10 carrying both",phase4_adf_pairing_within_bakta.csv,"primary; glmer with inhibitor split into within and species mean, covariates"
+cognate,"Anti_Thoeris, strains printed on Fig 5d",10 / 72,phase4_adf_pairing_within_bakta.csv,carrying both over carrying the anti-defense system; the pair printed beside the point
+cognate,"Anti_Thoeris with its target, re_adjusted","OR 0.95 (0.44 to 2.05), p_adj 0.96; 23 species, 559 strains, 72 carrying the anti-defense system, 10 carrying both",phase4_adf_pairing_within_bakta.csv,"original model (random intercept), covariates"
+cognate,"Anti_Thoeris with its target, re_unadjusted","OR 0.98 (0.45 to 2.10), p_adj 0.95; 23 species, 559 strains, 72 carrying the anti-defense system, 10 carrying both",phase4_adf_pairing_within_bakta.csv,"original model, no covariates"
+cognate,"Anti_CRISPR with its target, pooled","OR 0.94, p_adj 0.78",phase4_adf_pairing_bakta.csv,descriptive; species not fixed
+cognate,"Anti_RM with its target, pooled","OR 1.06, p_adj 0.78",phase4_adf_pairing_bakta.csv,descriptive; species not fixed
+cognate,"Anti_Thoeris with its target, pooled","OR 1.26, p_adj 0.78",phase4_adf_pairing_bakta.csv,descriptive; species not fixed
+cargo,CDS inside prophage (% of all CDS),3.32,cargo_cds_counts.tsv,""
+cargo,"CDS inside prophage, exclusive count",161669,cargo_cds_counts.tsv,membership is exclusive here: a CDS inside both element types is in the both row only
+cargo,CDS inside ICE (% of all CDS),0.32,cargo_cds_counts.tsv,""
+cargo,"CDS inside ICE, exclusive count",15781,cargo_cds_counts.tsv,membership is exclusive here: a CDS inside both element types is in the both row only
+cargo,CDS inside both (% of all CDS),0.01,cargo_cds_counts.tsv,""
+cargo,"CDS inside both, exclusive count",682,cargo_cds_counts.tsv,membership is exclusive here: a CDS inside both element types is in the both row only
+cargo,"CDS total, analysis set",4873280,cargo_cds_counts.tsv,""
+cargo,"CDS inside a prophage, composition convention (includes both)",162351,cargo_cds_counts.tsv,the count the enrichment analysis uses; a CDS inside both element types is counted for each
+cargo,"CDS inside a conjugation system, composition convention (includes both)",16463,cargo_cds_counts.tsv,the count the enrichment analysis uses; a CDS inside both element types is counted for each
+cargo,"CDS inside a conjugation system, exclusive of prophage interiors",15781,cargo_cds_counts.tsv,differs from the line above by the 682 coding sequences inside both; cite the composition convention unless the sentence is about the localisation rule
+cargo,CDS inside at least one element (union),178132,cargo_cds_counts.tsv,"each coding sequence counted once; this is NOT the sum of the two composition counts, which exceeds it by 682"
+cargo,genomes with a paired prophage comparison,1394,cargo_step2_enrichment_by_class.tsv,""
+cargo,genomes with a paired ICE comparison,453,cargo_step2_enrichment_by_class.tsv,""
+cargo,"prophage, anti-defence (tool call): OR",5.24 (4.66 to 5.90),cargo_step2_enrichment_by_class.tsv,"p_adj 2.7e-164, 376 inside, 1449 outside"
+cargo,"prophage, defence (tool call): OR",1.12 (1.06 to 1.18),cargo_step2_enrichment_by_class.tsv,"p_adj 1.6e-05, 1646 inside, 32191 outside"
+cargo,"prophage, acquired resistance determinant (keyword): OR",1.05 (0.89 to 1.24),cargo_step2_enrichment_by_class.tsv,"p_adj 0.56, 148 inside, 3157 outside"
+cargo,"prophage, phage structural: OR",45.31 (44.16 to 46.49),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 22639 inside, 12552 outside"
+cargo,"prophage, conjugation related: OR",0.78 (0.71 to 0.85),cargo_step2_enrichment_by_class.tsv,"p_adj 3.5e-08, 518 inside, 14335 outside"
+cargo,"prophage, toxin, antitoxin or bacteriocin: OR",1.87 (1.78 to 1.97),cargo_step2_enrichment_by_class.tsv,"p_adj 1.1e-122, 1629 inside, 19589 outside"
+cargo,"prophage, transposase or integrase: OR",1.48 (1.44 to 1.52),cargo_step2_enrichment_by_class.tsv,"p_adj 4.4e-169, 5741 inside, 86584 outside"
+cargo,"prophage, hypothetical: OR",7.06 (6.98 to 7.14),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 62028 inside, 289907 outside"
+cargo,"prophage, other, annotated: OR",0.19 (0.18 to 0.19),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 30582 inside, 1917629 outside"
+cargo,"prophage, antimicrobial efflux or export (keyword): OR",0.07 (0.06 to 0.09),cargo_step2_enrichment_by_class.tsv,"p_adj 4.2e-199, 133 inside, 38987 outside"
+cargo,"prophage, carbohydrate active: OR",0.17 (0.15 to 0.18),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 592 inside, 76878 outside"
+cargo,"prophage, transport: OR",0.10 (0.09 to 0.10),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 1013 inside, 213366 outside"
+cargo,"prophage, restriction or methylation: OR",0.73 (0.70 to 0.76),cargo_step2_enrichment_by_class.tsv,"p_adj 5.8e-46, 2164 inside, 63457 outside"
+cargo,"ICE, anti-defence (tool call): OR",30.01 (25.65 to 35.12),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 253 inside, 625 outside"
+cargo,"ICE, defence (tool call): OR",0.81 (0.67 to 0.97),cargo_step2_enrichment_by_class.tsv,"p_adj 0.026, 118 inside, 11275 outside"
+cargo,"ICE, acquired resistance determinant (keyword): OR",1.80 (1.26 to 2.56),cargo_step2_enrichment_by_class.tsv,"p_adj 0.0014, 32 inside, 1269 outside"
+cargo,"ICE, phage structural: OR",1.33 (1.06 to 1.67),cargo_step2_enrichment_by_class.tsv,"p_adj 0.016, 78 inside, 4616 outside"
+cargo,"ICE, conjugation related: OR",13.38 (12.38 to 14.45),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 858 inside, 5216 outside"
+cargo,"ICE, toxin, antitoxin or bacteriocin: OR",1.03 (0.83 to 1.26),cargo_step2_enrichment_by_class.tsv,"p_adj 0.8, 92 inside, 7161 outside"
+cargo,"ICE, transposase or integrase: OR",0.95 (0.87 to 1.05),cargo_step2_enrichment_by_class.tsv,"p_adj 0.35, 454 inside, 36181 outside"
+cargo,"ICE, hypothetical: OR",1.40 (1.33 to 1.47),cargo_step2_enrichment_by_class.tsv,"p_adj 1e-39, 1795 inside, 103745 outside"
+cargo,"ICE, other, annotated: OR",0.15 (0.15 to 0.16),cargo_step2_enrichment_by_class.tsv,"p_adj 0, 2474 inside, 676256 outside"
+cargo,"ICE, antimicrobial efflux or export (keyword): OR",0.30 (0.23 to 0.39),cargo_step2_enrichment_by_class.tsv,"p_adj 1.5e-19, 57 inside, 15096 outside"
+cargo,"ICE, carbohydrate active: OR",0.17 (0.14 to 0.22),cargo_step2_enrichment_by_class.tsv,"p_adj 3.7e-49, 71 inside, 29833 outside"
+cargo,"ICE, transport: OR",0.23 (0.20 to 0.26),cargo_step2_enrichment_by_class.tsv,"p_adj 3.5e-97, 203 inside, 68916 outside"
+cargo,"ICE, restriction or methylation: OR",0.41 (0.34 to 0.50),cargo_step2_enrichment_by_class.tsv,"p_adj 6e-21, 117 inside, 21729 outside"
+cargo,"anti-defence systems inside prophage, total",370,cargo_step2_adf_by_type.tsv,""
+cargo,"anti-defence systems inside prophage, types",Anti_RM 143; Anti_Thoeris 105; Anti_CRISPR 77; NARP 24; Anti_RecBCD 16; Anti_Retron 3; Anti_CBASS 1; Anti_Dnd 1,cargo_step2_adf_by_type.tsv,""
+cargo,"anti-defence systems inside ICE, total",247,cargo_step2_adf_by_type.tsv,""
+cargo,"anti-defence systems inside ICE, types",Anti_RM 233; Anti_CRISPR 14,cargo_step2_adf_by_type.tsv,""
+cargo,AMRFinderPlus version,4.2.7,amrfinder_versions.tsv,""
+cargo,AMRFinderPlus database,2026-08-07.1,amrfinder_versions.tsv,the counts depend on this; it goes in Methods
+cargo,"prophage, AMR (all), denominator all: OR",0.29 (0.19 to 0.44),cargo_step3_amr_enrichment.tsv,"p_adj 9e-08, 22 inside of 162351, 1620 outside of 3506746"
+cargo,"prophage, AMR (all), denominator all: density inside (%)",0.0136,cargo_step3_amr_enrichment.tsv,"22 genes in 162,351 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"prophage, AMR (all), denominator annotated: OR",0.48 (0.31 to 0.73),cargo_step3_amr_enrichment.tsv,"p_adj 0.00085, 22 inside of 74285, 1618 outside of 2663047"
+cargo,"prophage, AMR (all), denominator annotated: density inside (%)",0.0296,cargo_step3_amr_enrichment.tsv,"22 genes in 74,285 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"prophage, AMR (no_hmm), denominator all: OR",0.37 (0.23 to 0.59),cargo_step3_amr_enrichment.tsv,"p_adj 0.0001, 18 inside of 162351, 1020 outside of 3506746"
+cargo,"prophage, AMR (no_hmm), denominator all: density inside (%)",0.0111,cargo_step3_amr_enrichment.tsv,"18 genes in 162,351 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"prophage, AMR (no_hmm), denominator annotated: OR",0.60 (0.37 to 0.95),cargo_step3_amr_enrichment.tsv,"p_adj 0.032, 18 inside of 74285, 1019 outside of 2663047"
+cargo,"prophage, AMR (no_hmm), denominator annotated: density inside (%)",0.0242,cargo_step3_amr_enrichment.tsv,"18 genes in 74,285 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"prophage, AMR (strict), denominator all: OR",0.38 (0.23 to 0.61),cargo_step3_amr_enrichment.tsv,"p_adj 0.00011, 17 inside of 162351, 952 outside of 3506746"
+cargo,"prophage, AMR (strict), denominator all: density inside (%)",0.0105,cargo_step3_amr_enrichment.tsv,"17 genes in 162,351 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"prophage, AMR (strict), denominator annotated: OR",0.60 (0.37 to 0.97),cargo_step3_amr_enrichment.tsv,"p_adj 0.038, 17 inside of 74285, 951 outside of 2663047"
+cargo,"prophage, AMR (strict), denominator annotated: density inside (%)",0.0229,cargo_step3_amr_enrichment.tsv,"17 genes in 74,285 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"ICE, AMR (all), denominator all: OR",1.96 (1.28 to 3.02),cargo_step3_amr_enrichment.tsv,"p_adj 0.0027, 22 inside of 16463, 750 outside of 1268416"
+cargo,"ICE, AMR (all), denominator all: density inside (%)",0.1336,cargo_step3_amr_enrichment.tsv,"22 genes in 16,463 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"ICE, AMR (all), denominator annotated: OR",1.94 (1.26 to 2.97),cargo_step3_amr_enrichment.tsv,"p_adj 0.003, 22 inside of 12139, 750 outside of 944744"
+cargo,"ICE, AMR (all), denominator annotated: density inside (%)",0.1812,cargo_step3_amr_enrichment.tsv,"22 genes in 12,139 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"ICE, AMR (no_hmm), denominator all: OR",2.66 (1.69 to 4.19),cargo_step3_amr_enrichment.tsv,"p_adj 0.0001, 20 inside of 16463, 489 outside of 1268416"
+cargo,"ICE, AMR (no_hmm), denominator all: density inside (%)",0.1215,cargo_step3_amr_enrichment.tsv,"20 genes in 16,463 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"ICE, AMR (no_hmm), denominator annotated: OR",2.58 (1.64 to 4.05),cargo_step3_amr_enrichment.tsv,"p_adj 0.0001, 20 inside of 12139, 489 outside of 944744"
+cargo,"ICE, AMR (no_hmm), denominator annotated: density inside (%)",0.1648,cargo_step3_amr_enrichment.tsv,"20 genes in 12,139 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"ICE, AMR (strict), denominator all: OR",2.65 (1.67 to 4.23),cargo_step3_amr_enrichment.tsv,"p_adj 0.0001, 19 inside of 16463, 461 outside of 1268416"
+cargo,"ICE, AMR (strict), denominator all: density inside (%)",0.1154,cargo_step3_amr_enrichment.tsv,"19 genes in 16,463 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+cargo,"ICE, AMR (strict), denominator annotated: OR",2.58 (1.62 to 4.10),cargo_step3_amr_enrichment.tsv,"p_adj 0.00011, 19 inside of 12139, 461 outside of 944744"
+cargo,"ICE, AMR (strict), denominator annotated: density inside (%)",0.1565,cargo_step3_amr_enrichment.tsv,"19 genes in 12,139 coding sequences inside the element; the denominator follows the composition convention, so a coding sequence inside both element types is counted for each"
+sensitivity,"acquired resistance inside ICE, participants on antibiotics removed (keyword class, the value the manuscript quotes)","OR 1.80 (1.26 to 2.56) over all genomes, 1.92 (1.35 to 2.74) with the 152 genomes from the 18 participants removed",cargo_step2_enrichment_by_class.tsv + cargo_step2_enrichment_by_class_no_abx.tsv,"same genome-stratified Mantel-Haenszel estimator, genome set changed only; the individual medication records are not published"
+sensitivity,"acquired resistance inside prophage, participants on antibiotics removed (keyword class, the value the manuscript quotes)","OR 1.05 (0.89 to 1.24) over all genomes, 1.04 (0.87 to 1.24) with the 152 genomes from the 18 participants removed",cargo_step2_enrichment_by_class.tsv + cargo_step2_enrichment_by_class_no_abx.tsv,"same genome-stratified Mantel-Haenszel estimator, genome set changed only; the individual medication records are not published"
+sensitivity,"acquired resistance inside ICE, participants on antibiotics removed (AMRFinderPlus, all calls, every CDS in the denominator)","OR 1.96 (1.28 to 3.02) over all genomes, 2.11 (1.37 to 3.24) with the 152 genomes from the 18 participants removed",cargo_step3_amr_enrichment.tsv + cargo_step3_amr_enrichment_no_abx.tsv,"same genome-stratified Mantel-Haenszel estimator, genome set changed only; the individual medication records are not published"
+sensitivity,"acquired resistance inside prophage, participants on antibiotics removed (AMRFinderPlus, all calls, every CDS in the denominator)","OR 0.29 (0.19 to 0.44) over all genomes, 0.30 (0.19 to 0.46) with the 152 genomes from the 18 participants removed",cargo_step3_amr_enrichment.tsv + cargo_step3_amr_enrichment_no_abx.tsv,"same genome-stratified Mantel-Haenszel estimator, genome set changed only; the individual medication records are not published"
+sensitivity,participants on antibiotics at enrolment,"18 of 204, contributing 152 of 1,909 genomes",antibiotics_info.xlsx + phase5_analysis_table_bakta.csv,"the remaining 185 participants contribute 1,757 genomes; no participant is missing a record"
+localisation,anti-defence density inside elements (per Mb),6.881,adf_density_by_region.csv,sum(n_in) / sum(inside length)
+localisation,anti-defence density outside elements (per Mb),0.613,adf_density_by_region.csv,""
+localisation,"density ratio, inside against outside",11.22,adf_density_by_region.csv,"pooled; this is the value Fig 3c labels, not a per-genome average"
+localisation,"density, paired Wilcoxon P",6.73e-54,adf_density_by_region.csv,"757 genomes with length in both regions; only 199 carry anti-defence in both, so most pairs have a zero on one side"
+localisation,"defence, judgeable genes",17761,bakta_location_vs_chance.csv,""
+localisation,"defence, inside an element",1773 (10.0%),bakta_location_vs_chance.csv,""
+localisation,"defence, expected by chance",7.2%,bakta_location_vs_chance.csv,mean over genes of the share of that gene's contig covered by elements
+localisation,"defence, observed over expected",1.39,bakta_location_vs_chance.csv,"a lower bound: overlapping spans are summed and contig length is taken to the last CDS, both of which raise the expectation"
+localisation,"anti-defence, judgeable genes",1384,bakta_location_vs_chance.csv,""
+localisation,"anti-defence, inside an element",623 (45.0%),bakta_location_vs_chance.csv,""
+localisation,"anti-defence, expected by chance",11.2%,bakta_location_vs_chance.csv,mean over genes of the share of that gene's contig covered by elements
+localisation,"anti-defence, observed over expected",4.02,bakta_location_vs_chance.csv,"a lower bound: overlapping spans are summed and contig length is taken to the last CDS, both of which raise the expectation"
+cargo,"odds ratio, prophage x anti-defence (tool call)","5.24 [4.66, 5.90], P_adj 2.69e-164",cargo_step2_enrichment_by_class.tsv,376 of 162351 coding sequences inside the element
+cargo,"odds ratio, prophage x anti-defence (keyword)","2.38 [1.79, 3.16], P_adj 3.71e-09",cargo_step2_enrichment_by_class.tsv,56 of 162351 coding sequences inside the element
+cargo,"odds ratio, conjugation system x anti-defence (tool call)","30.01 [25.65, 35.12], P_adj 0",cargo_step2_enrichment_by_class.tsv,253 of 16463 coding sequences inside the element
+cargo,"odds ratio, conjugation system x anti-defence (keyword)","85.43 [67.34, 108.38], P_adj 3.22e-293",cargo_step2_enrichment_by_class.tsv,171 of 16463 coding sequences inside the element
+cargo,"anti-defence inside conjugation system, Fig 4b basis",247,cargo_step2_products_all.tsv,"tool calls in this element type only; the genes inside both element types are left out, as panel b does"
+cargo,"anti-defence inside conjugation system, Fig 4a basis",253,cargo_step2_products_all.tsv,"tool calls, with the genes inside both element types counted here as well, as the odds ratio does"
+cargo,"anti-defence inside prophage, Fig 4b basis",370,cargo_step2_products_all.tsv,"tool calls in this element type only; the genes inside both element types are left out, as panel b does"
+cargo,"anti-defence inside prophage, Fig 4a basis",376,cargo_step2_products_all.tsv,"tool calls, with the genes inside both element types counted here as well, as the odds ratio does"
+cargo,anti-defence inside both element types,6,cargo_step2_products_all.tsv,the only difference between the Fig 4a and Fig 4b counts; 254 appears in older drafts and no definition produces it
+cargo,"unstratified over Mantel-Haenszel odds ratio, functional classes",median 0.99 (0.78 to 1.08) over 36 comparisons,cargo_step2_enrichment_by_class.tsv,"the crude odds ratio is computed here from the four count columns of the same table and is not a column of it; a ratio near one means stratifying on genome leaves the estimate where it was, so the enrichment is not a product of genome composition"
+cargo,"unstratified over Mantel-Haenszel odds ratio, resistance determinants",median 1.11 (1.01 to 1.24) over 12 comparisons,cargo_step3_amr_enrichment.tsv,"the crude odds ratio is computed here from the four count columns of the same table and is not a column of it; a ratio near one means stratifying on genome leaves the estimate where it was, so the enrichment is not a product of genome composition"
+cargo,"odds ratio, prophage x Anti_CRISPR","1.44 [1.14, 1.82], P_adj 0.00218",cargo_step4_adf_type_enrichment.tsv,"77 of 162351 coding sequences inside, 1070 of 3506746 outside"
+cargo,"odds ratio, prophage x Anti_RM","8.87 [7.24, 10.87], P_adj 5.06e-98",cargo_step4_adf_type_enrichment.tsv,"149 of 162351 coding sequences inside, 357 of 3506746 outside"
+cargo,"odds ratio, prophage x Anti_Thoeris","2421.47 [276.72, 21189.56], P_adj 3.18e-12",cargo_step4_adf_type_enrichment.tsv,"105 of 162351 coding sequences inside, 1 of 3506746 outside"
+cargo,"odds ratio, conjugation system x Anti_CRISPR","2.37 [1.38, 4.07], P_adj 0.00218",cargo_step4_adf_type_enrichment.tsv,"14 of 16463 coding sequences inside, 407 of 1268416 outside"
+cargo,"odds ratio, conjugation system x Anti_RM","92.70 [75.15, 114.36], P_adj 0",cargo_step4_adf_type_enrichment.tsv,"239 of 16463 coding sequences inside, 202 of 1268416 outside"
+cargo,"odds ratio, prophage x NADP","unbounded, all 24 inside",cargo_step4_adf_type_enrichment.tsv,"every gene of this type lies inside the element, so the odds ratio has no upper value; this is the strongest case and not an absence of enrichment"
+cargo,"odds ratio, prophage x Anti_RecBCD","unbounded, all 16 inside",cargo_step4_adf_type_enrichment.tsv,"every gene of this type lies inside the element, so the odds ratio has no upper value; this is the strongest case and not an absence of enrichment"
+cargo,"odds ratio, prophage x Anti_Retron","unbounded, all 3 inside",cargo_step4_adf_type_enrichment.tsv,"every gene of this type lies inside the element, so the odds ratio has no upper value; this is the strongest case and not an absence of enrichment"
+cargo,"odds ratio, prophage x Anti_CBASS","unbounded, all 1 inside",cargo_step4_adf_type_enrichment.tsv,"every gene of this type lies inside the element, so the odds ratio has no upper value; this is the strongest case and not an absence of enrichment"
+cargo,"odds ratio, prophage x Anti_Dnd","unbounded, all 1 inside",cargo_step4_adf_type_enrichment.tsv,"every gene of this type lies inside the element, so the odds ratio has no upper value; this is the strongest case and not an absence of enrichment"
+cargo,genomes carrying both a prophage and a conjugation system,371,cargo_step4_adf_type_head_to_head.tsv,the strata of the direct comparison between the two element interiors
+cargo,"prophage against conjugation system, Anti_CRISPR","0.79 [0.34, 1.82], P_adj 0.583",cargo_step4_adf_type_head_to_head.tsv,"24 inside prophages, 13 inside conjugation systems; above one means more often in prophages. Genes inside both are set aside here, so the counts differ from the enrichment sheet by design"
+cargo,"prophage against conjugation system, Anti_RM","0.15 [0.11, 0.20], P_adj 2.98e-36",cargo_step4_adf_type_head_to_head.tsv,"82 inside prophages, 175 inside conjugation systems; above one means more often in prophages. Genes inside both are set aside here, so the counts differ from the enrichment sheet by design"
+cargo,"prophage against conjugation system, Anti_Thoeris",found only inside prophages (38 against 0),cargo_step4_adf_type_head_to_head.tsv,"no gene of this type lies inside a conjugation system in the genomes carrying both, so no odds ratio exists"
+cargo,"prophage against conjugation system, NADP",found only inside prophages (12 against 0),cargo_step4_adf_type_head_to_head.tsv,"no gene of this type lies inside a conjugation system in the genomes carrying both, so no odds ratio exists"
+cargo,"prophage against conjugation system, Anti_RecBCD",found only inside prophages (5 against 0),cargo_step4_adf_type_head_to_head.tsv,"no gene of this type lies inside a conjugation system in the genomes carrying both, so no odds ratio exists"
+cargo,"prophage against conjugation system, Anti_Retron",found only inside prophages (1 against 0),cargo_step4_adf_type_head_to_head.tsv,"no gene of this type lies inside a conjugation system in the genomes carrying both, so no odds ratio exists"
+cargo,"prophage against conjugation system, Anti_CBASS",found only inside prophages (1 against 0),cargo_step4_adf_type_head_to_head.tsv,"no gene of this type lies inside a conjugation system in the genomes carrying both, so no odds ratio exists"
+cargo,anti-restriction share of anti-defence inside conjugation systems,379 of 415 (91%),cargo_step2_products_all.tsv,"both anti-defence classes, tool call and keyword together; Ard family by name or by its domains. The denominator counts genes inside a conjugation system only, excluding those inside a prophage as well, so it is three lower than the sum of the two class rows above, which follow the Fig 4a convention and count such a gene on both sides. DISCUSSION_NOTES section 7 reports the same contrast on tool calls alone, 212 of 247 against 76 of 370, which is the like-for-like comparison. The two scopes agree"
+cargo,anti-restriction share of anti-defence inside prophages,119 of 423 (28%),cargo_step2_products_all.tsv,"same scope as the conjugation row above: genes inside a prophage only, so the denominator is three lower than the sum of the two class rows, which count a gene inside both element types on both sides"
+mundlak,"interaction internal against external, defence (within)","P 0.228, P_adj 0.261",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+mundlak,"interaction internal against external, defence (between)","P 3.07e-08, P_adj 6.14e-08",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+mundlak,"interaction internal against external, adf (within)","P 5.06e-14, P_adj 1.35e-13",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+mundlak,"interaction internal against external, adf (between)","P 1.14e-16, P_adj 4.55e-16",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+mundlak,"interaction internal against external, adff (within)","P 0.0158, P_adj 0.0254",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+mundlak,"interaction internal against external, adff (between)","P 1.59e-17, P_adj 1.27e-16",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+mundlak,"interaction internal against external, isl (within)","P 0.319, P_adj 0.319",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+mundlak,"interaction internal against external, isl (between)","P 0.0661, P_adj 0.0881",mundlak_interaction_bakta.csv,"internal is IS elements, external is prophages and conjugation systems"
+localisation,"anti-defence type Anti_CRISPR, total genes",1452,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_CRISPR, inside an element",91 of 658 judgeable (13.8%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Anti_RM, total genes",817,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_RM, inside an element",382 of 563 judgeable (67.9%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Anti_Thoeris, total genes",106,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_Thoeris, inside an element",105 of 105 judgeable (100.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type NARP, total genes",24,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type NARP, inside an element",24 of 24 judgeable (100.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Anti_RecBCD, total genes",16,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_RecBCD, inside an element",16 of 16 judgeable (100.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Other, total genes",12,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Other, inside an element",0 of 10 judgeable (0.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Anti_Pycsar, total genes",9,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_Pycsar, inside an element",0 of 3 judgeable (0.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Anti_Retron, total genes",3,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_Retron, inside an element",3 of 3 judgeable (100.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Anti_CBASS, total genes",1,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_CBASS, inside an element",1 of 1 judgeable (100.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+localisation,"anti-defence type Anti_Dnd, total genes",1,bakta_adf_location.csv,"every gene of this type, including those on contigs with no element"
+localisation,"anti-defence type Anti_Dnd, inside an element",1 of 1 judgeable (100.0%),bakta_adf_location.csv,"**this is the percentage Fig 3d draws and the text quotes.** The denominator is the judgeable genes, not all genes of the type (DECISION_RULES wording rule 10)"
+sensitivity,"N50 >= 750,000, threshold only","1123 strains, 133 species",phase5_analysis_table_bakta.csv,this is the set the sensitivity models are fitted on; the five-strain rule is not reapplied
+sensitivity,"N50 >= 750,000, five-strain rule reapplied","969 strains, 81 species",phase5_analysis_table_bakta.csv,the analysis set rebuilt at this threshold; the two differ and the text must say which it means
+sensitivity,"N50 >= 1,000,000, threshold only","744 strains, 124 species",phase5_analysis_table_bakta.csv,this is the set the sensitivity models are fitted on; the five-strain rule is not reapplied
+sensitivity,"N50 >= 1,000,000, five-strain rule reapplied","586 strains, 56 species",phase5_analysis_table_bakta.csv,the analysis set rebuilt at this threshold; the two differ and the text must say which it means
+discarded,accessory-genome plasticity,defence-IS coefficient fell only 12.6% after adjustment,plasticity_analysis.R log,133 species with a pangenome; plasticity relates to both sides but does not explain the association
+discarded,defence island to ICE proximity,"0.79x at overlap, 1.02x within 10 kb, 0.74x within 50 kb",weekend_analyses.R log,only 59 islands share a contig with an ICE; not reportable; island set from the Prokka run (count also 663)
+discarded,interaction sensitivity at N50 >= 1 Mb,"same sign, p 3.5e-07",phase5_interaction.R log,recompute on the Bakta table before citing: this was computed on the Prokka table and survives only in a log. Moved here from the interaction section on 2026-11-23
+tools,annotation,"Bakta 1.12.1, DB v6.0 full",phase2_bakta_cluster.sh,--keep-contig-headers required; Prokka named a third as many transposases
+tools,prophage,"geNomad, default score cutoff",phase2_genomad.sh,VirSorter2 agreed at rho 0.72 on 155 genomes; PhiSpy did not fit MAGs
+tools,prophage quality,CheckV,phase2_genomad.sh,"reported, not used as a filter"
+tools,conjugation systems,"CONJScan 2.1.0, Chromosome models",bakta_rerun_systems.sh,"no AICE models; Actinomycetota detection is 1%, results unchanged when excluded; the models were not filtered, so T4SS, MOB and dCONJ are all retained"
+tools,defence,"DefenseFinder, models 3.1.0",bakta_rerun_systems.sh,""
+tools,anti-defence,AntiDefenseFinder via defense-finder -A,bakta_rerun_systems.sh,""
+tools,pangenome,"Panaroo, strict mode",run_pangenome,133 of 138 species; 5 rejected for invalid gene sequences
+tools,prophage interval parsing,corrected 2026-09-22,fix_prophage_contigs.sh,"2,920 of 3,265 intervals carried a trailing pipe in the contig name and were dropped from every coordinate join; all localisation results predate the fix and were recomputed"

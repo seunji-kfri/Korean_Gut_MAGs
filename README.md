@@ -1,23 +1,56 @@
 # Korean Gut MAGs
 
-This repository contains the scripts and workflows used in the study:
+This repository holds a Korean-specific gut metagenome-assembled genome (MAG)
+catalogue, built from hybrid short- and long-read assembly of stool from a
+Korean cohort, together with the analyses built on it. More than one study draws
+on the same catalogue, so the folders are organised by what they do rather than
+by paper.
 
-**"Population-specific MAG-guided machine learning enables functional inference
-of the Korean gut microbiome from 16S rRNA sequencing"**
+## What is here
 
-The pipeline (i) builds a Korean-specific gut metagenome-assembled genome (MAG)
-catalog through hybrid (short- + long-read) assembly, and (ii) uses an
-XGBoost-based machine learning framework to predict MAG cluster abundances from
-16S rRNA amplicon sequence variants (ASVs) and convert them into KEGG Orthology
-(KO) functional profiles. This allows functional profiles to be inferred from
-amplicon-only cohorts without paired shotgun sequencing.
+| Folder | What it does | Used by |
+|---|---|---|
+| `01_QC` to `05_Taxonomy` | Builds the catalogue: read QC, assembly, binning, annotation, taxonomy | every study |
+| `06_Linking` | Links amplicon sequence variants to MAG clusters | functional inference |
+| `07_ML_Prediction` | Predicts MAG cluster abundances from ASVs and converts them to KO profiles | functional inference |
+| `08_Mobilome` | Mobile elements and defense systems across the strain-level genomes | mobilome and defense |
+| `09_Deposition` | Registers the genomes with ENA | every study |
 
-> **Citation:** Manuscript in preparation / under review. Citation details and
-> DOI will be added here upon publication.
+Each analysis folder carries its own README with the detail for that study.
+
+## The studies
+
+**Mobile elements and defense systems** (`08_Mobilome`). Where anti-defense
+genes sit relative to prophages and conjugation systems, what those elements
+carry, and which of those relations survive once differences between species are
+taken out. Citation details and DOI will be added here upon publication.
+
+**Functional inference from amplicon data** (`06_Linking`, `07_ML_Prediction`).
+"Population-specific MAG-guided machine learning enables functional inference of
+the Korean gut microbiome from 16S rRNA sequencing". An XGBoost framework
+predicts MAG cluster abundances from 16S rRNA amplicon sequence variants and
+converts them into KEGG Orthology profiles, so functional profiles can be
+inferred from amplicon-only cohorts without paired shotgun sequencing. Citation
+details and DOI will be added here upon publication.
+
+## Notes that apply across the repository
+
+Genomes for the mobilome analysis are annotated with Bakta, and
+`08_Mobilome/pipeline` holds that run. Prokka was compared and not used for it:
+it named a third as many transposases on the same genomes. The Prokka run in
+`04_Annotation` is the one the earlier work used and is kept as it was executed.
+
+Raw reads, assemblies and intermediate tables are not in this repository. They
+are in the European Nucleotide Archive under BioProject PRJEB93893, and
+`09_Deposition` holds the scripts that put them there.
+
+A paper cites a tagged release rather than the branch, so the code a reader sees
+is the code that produced that paper.
 
 ---
 
-## Quick start: apply the trained model to your own amplicon data
+## Quick start (functional inference): apply the trained model to your own amplicon data
+
 
 If you only want to infer KO functional profiles from your own 16S ASV table,
 you do **not** need any of the cohort data below. You need three things, two of
@@ -64,6 +97,14 @@ Korean_Gut_MAGs/
 │   ├── predict.R          Standalone prediction tool (apply trained model)
 │   ├── design_choices/    Design-choice analyses (Fig. 3)
 │   └── models/            Pre-trained model + carrier table (reusable)
+├── 08_Mobilome/           Mobile elements and defense systems
+│   ├── analysis/          Estimates from a per-genome table
+│   ├── figures/           Figures and the Source Data workbook
+│   ├── tables/            Supplementary tables
+│   ├── pipeline/          Catalogue rebuild, annotation and tool runs, as run
+│   ├── checks/            Robustness checks that did not become a figure
+│   └── FINAL_NUMBERS.csv  Every number that manuscript cites
+├── 09_Deposition/         ENA registration of the genomes
 ├── environment.yml        Conda environment (assembly/annotation tools)
 └── README.md
 ```
@@ -71,7 +112,8 @@ Korean_Gut_MAGs/
 Sections 01–05 reconstruct and annotate the MAG catalog. Sections 06–07 infer
 functional profiles from amplicon data: `06_Linking` is the reference-matching
 baseline, and `07_ML_Prediction` is the machine-learning framework that is the
-main contribution of the study.
+main contribution. `08_Mobilome` holds the mobile element and defense system
+analysis. `09_Deposition` registers the genomes with ENA and is shared.
 
 ---
 

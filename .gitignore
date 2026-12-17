@@ -37,3 +37,14 @@ Thumbs.db
 *~
 *.swp
 .vscode/
+
+# Genome and sequence data (not committed; see ENA PRJEB93893)
+*.fna
+*.fna.gz
+*.faa
+*.tsv.gz
+
+# Rendered figures and workbooks (they live in the paper, not here)
+*.pdf
+*.png
+*.xlsx
