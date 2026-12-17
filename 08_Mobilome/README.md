@@ -71,6 +71,10 @@ Estimates from a per-genome table. This is the part that runs on other data.
 | `tautology_check.R` | Removes anti-defense genes that sit inside a conjugative element and refits, so the relation is not cargo counting |
 | `check_t4ss_sensitivity.R` | The conjugation estimate with systems restricted to a complete type IV secretion machinery |
 | `fe_check.R` | Random intercept, fixed effects and Mundlak side by side. Why the primary estimator was changed |
+| `check_span_models.R` | Classifies each conjugation span by CONJScan model family into self-transmissible, mobilizable and decayed. Supplies check_span_models.csv, which the T4SS sensitivity and the registry both read |
+| `check_prophage_spans.R` | Length and coding density of the prophage spans, which carry no length rule unlike the conjugation spans. Supplies check_prophage_spans.csv, which the registry reads when it reports that asymmetry |
+| `bakta_is_family_analysis.R` | Insertion sequence families from the Bakta product names, with the genes, carrying strains and copies per carrier of each. Supplies the two tables behind the landscape figure and the supplementary family figure |
+| `weekend_analyses.R` | An early script retained for one of its outputs: the anti-defense gene density inside and outside elements, which the localisation figure and the registry quote. Its other two outputs are not used. The island-to-element distance was dropped as not measurable, and the pooled meta-analysis summary has been superseded by the Mundlak output, which every current script reads instead |
 | `strategy_analysis_set.R` | Applies the analysis-set rule to all three assembly strategies, so the catalogue and the analysis set can be compared between them. Reproduces the published hybrid counts as its own check |
 | `collect_final_numbers.R` | Recomputes every number the manuscript cites into one table and stops if a value disagrees with its figure |
 
